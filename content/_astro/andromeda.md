@@ -1,5 +1,6 @@
 ---
 layout: astro_target
+thumbnail: /assets/images/astro/thumbs/andromeda.jpg
 title:  "M31: Andromeda Galaxy"
 date:   2023-08-21 00:00:00 +0100
 location: "Zaragoza, Spain"

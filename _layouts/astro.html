@@ -24,20 +24,66 @@ layout: base
     {%- if page.list_title -%}
       <h2 class="post-list-heading">{{ page.list_title }}</h2>
     {%- endif -%}
-    <ul class="post-list">
-      {%- assign date_format = site.minima.date_format | default: "%b %Y" -%}
-      {%- for project in projects -%}
-      <li>
-        <h3>
-          <a class="post-link" href="{{ project.url | relative_url }}">
-            {{ project.title | escape }}
-          </a>
-        </h3>
-        <div class="project-description">
-          {{ project.description }}
-        </div>
+    {%- assign targets = projects | sort: "date" | reverse %}
+    <ul class="astro-cards">
+      {%- for t in targets %}
+      {%- comment -%}
+        Thumbnail: front matter `thumbnail`, else the first image in the page.
+      {%- endcomment -%}
+      {%- assign thumb = t.thumbnail -%}
+      {%- unless thumb -%}
+        {%- assign _parts = t.content | split: '](' -%}
+        {%- if _parts.size > 1 -%}
+          {%- assign thumb = _parts[1] | split: ')' | first | split: ' ' | first -%}
+        {%- else -%}
+          {%- assign _parts = t.content | split: 'src="' -%}
+          {%- if _parts.size > 1 -%}{%- assign thumb = _parts[1] | split: '"' | first -%}{%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- assign _title = t.title | split: ': ' -%}
+      {%- assign total_frames = 0 -%}
+      {%- assign total_seconds = 0 -%}
+      {%- for s in t.acquisition -%}
+        {%- assign total_frames = total_frames | plus: s.frames -%}
+        {%- assign sub_seconds = s.frames | times: s.exposure -%}
+        {%- assign total_seconds = total_seconds | plus: sub_seconds -%}
+      {%- endfor %}
+      <li class="astro-card">
+        <a href="{{ t.url | relative_url }}">
+          <div class="astro-card-thumb">
+            {%- if thumb %}
+            <img src="{{ thumb | relative_url }}" alt="{{ t.title | escape }}" loading="lazy" decoding="async">
+            {%- endif %}
+          </div>
+          <div class="astro-card-body">
+            {%- if _title.size > 1 %}
+            <span class="astro-card-id">{{ _title[0] | escape }}</span>
+            <h3>{{ _title | shift | join: ': ' | escape }}</h3>
+            {%- else %}
+            <h3>{{ t.title | escape }}</h3>
+            {%- endif %}
+            <time datetime="{{ t.date | date_to_xmlschema }}">{{ t.date | date: "%b %-d, %Y" }}</time>
+            {%- if t.description %}
+            <p class="astro-card-desc">{{ t.description }}</p>
+            {%- endif %}
+            {%- if total_seconds > 0 or t.bortle or t.location %}
+            <dl class="astro-card-stats">
+              {%- if total_seconds > 0 %}
+              <div><dt>Integration</dt><dd>{% include duration.html seconds=total_seconds %}</dd></div>
+              <div><dt>Frames</dt><dd>{{ total_frames }}</dd></div>
+              {%- endif -%}
+              {%- if t.bortle %}
+              <div><dt>Bortle</dt><dd>{{ t.bortle }}</dd></div>
+              {%- endif -%}
+              {%- if t.location %}
+              <div class="wide"><dt>Location</dt><dd>{{ t.location }}</dd></div>
+              {%- endif %}
+            </dl>
+            {%- endif %}
+          </div>
+        </a>
       </li>
-      {%- endfor -%}
+      {%- endfor %}
     </ul>
 
     {% if site.paginate %}
