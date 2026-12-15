@@ -3,8 +3,8 @@ layout: astro_target
 thumbnail: /assets/images/astro/thumbs/triangulum_galaxy.jpg
 title:  "M33: Triangulum Galaxy"
 date:   2026-12-14 21:27:00 +0100
-location: "Dark site, Spain"
-bortle: 3.4
+location: "Las Inviernas, Guadalajara, Spain"
+bortle: 4
 equipment:
     Camera: "NIKON D5300 (unmodified)"
     Lens: "AF-S DX Zoom-NIKKOR 55-200mm f/4-5.6G ED"
