@@ -18,6 +18,8 @@ acquisition:
     note: ""
 processing:
     software: Siril
+astrobin:
+  - https://app.astrobin.com/i/nhtsjw
 ---
 
 ![Andromeda Galaxy](/assets/images/astro/andromeda.png)

@@ -26,6 +26,8 @@ processing:
       - "Background extraction, colour calibration on field stars (corrected for the lens' chromatic aberration) and the D5300 colour matrix"
       - "**GraXpert** AI denoise for fine detail; heavy colour noise reduction; stars separated from the galaxy"
       - "Stretch, large-scale local contrast and reduced stars; cropped and rotated with the major axis horizontal"
+astrobin:
+  - https://app.astrobin.com/i/qyqeh9
 ---
 
 ![Triangulum Galaxy](/assets/images/astro/triangulum_galaxy.jpg)

@@ -25,6 +25,10 @@ layout: base
       software: [Siril, PixInsight]
       steps:                   # markdown allowed
         - "..."
+    astrobin:                  # links to the image(s) on AstroBin
+      - https://app.astrobin.com/i/abc123        # plain URL, or
+      - url: https://app.astrobin.com/i/def456   # URL with a label
+        title: "Starless version"
 {% endcomment %}
 {%- assign acq = page.acquisition -%}
 {%- assign proc = page.processing -%}
@@ -66,6 +70,25 @@ layout: base
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
+
+  {%- if page.astrobin %}
+  <nav class="astro-links" aria-label="AstroBin">
+    <span class="astro-links-label">AstroBin</span>
+    <ul>
+      {%- for link in page.astrobin %}
+      {%- assign link_url = link.url | default: link -%}
+      {%- if link.title -%}
+        {%- assign link_title = link.title -%}
+      {%- elsif page.astrobin.size > 1 -%}
+        {%- capture link_title %}Image {{ forloop.index }}{% endcapture -%}
+      {%- else -%}
+        {%- assign link_title = "View full resolution" -%}
+      {%- endif %}
+      <li><a href="{{ link_url }}" target="_blank" rel="noopener">{{ link_title }}&nbsp;&#8599;</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
 
   {%- if has_data %}
   <section class="astro-log">
