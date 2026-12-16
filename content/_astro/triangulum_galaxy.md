@@ -33,5 +33,3 @@ astrobin:
 ![Triangulum Galaxy](/assets/images/astro/triangulum_galaxy.jpg)
 
 Shot on the night of the Geminids peak, from a fixed tripod with no tracking, recentring the target by hand every ~10 minutes. Dew and then frost covered the lens all night, but the sky itself was perfect: M33 was faintly visible even in single 1.6 s frames.
-
-The pink knot to the lower left of the core is **NGC 604**, one of the largest star-forming regions in the Local Group. North is to the upper left.
